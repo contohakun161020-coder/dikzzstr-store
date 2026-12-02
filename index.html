@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>DIKZZSTR STORE — Robux</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#172236;--line:#26344b;--blue:#2583ff;--cyan:#62b6ff;--muted:#9aa9bf;--white:#f4f7fc;--green:#24c78a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#16345c 0,transparent 45%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}.brand{font-size:23px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.tag{font-size:11px;color:#8fe6c2;border:1px solid #245b4a;background:#10291f;padding:6px 10px;border-radius:30px}
+.hero{border:1px solid #24466f;border-radius:22px;padding:24px;background:linear-gradient(125deg,#122b4d,#101a2b 55%,#101827);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#237fff22;right:-35px;top:-45px;filter:blur(4px)}.eyebrow{color:#81bfff;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(29px,7vw,46px);line-height:1.05;margin:10px 0}.hero p{color:#b7c7dc;max-width:520px;line-height:1.6;margin:0}.price-pill{display:inline-block;margin-top:18px;background:#0b1423;border:1px solid #315783;padding:9px 13px;border-radius:12px;font-weight:800;color:#9bcaff}
+.section-title{font-size:19px;margin:28px 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:linear-gradient(150deg,#141f31,#0f1725);border:1px solid var(--line);border-radius:17px;padding:16px}.coin{font-size:12px;color:#82bfff}.qty{font-size:24px;font-weight:900;margin:4px 0}.cost{font-size:18px;color:#8fc5ff;font-weight:800}.product button{width:100%;margin-top:13px}
+button,.btn{border:0;border-radius:11px;background:linear-gradient(100deg,#1674ee,#3199ff);color:white;font-weight:800;padding:12px 14px;font-size:14px;cursor:pointer}.secondary{background:#1b2a40;border:1px solid #344b69}.ghost{background:transparent;border:1px solid #344b69}.panel{background:#101827;border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:14px}
+label{display:block;color:#b5c4d8;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #30415b;background:#0a111d;color:white;padding:12px;border-radius:10px;font:inherit}small,.muted{color:var(--muted)}.row{display:flex;gap:10px}.row>*{flex:1}.hidden{display:none!important}.total{font-size:25px;font-weight:900;color:#8fc5ff}.notice{border:1px solid #65532b;background:#2a2416;color:#f5d99a;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tabs button{flex:1;min-width:110px}.order{padding:12px;border:1px solid #2b3b53;border-radius:12px;margin:9px 0;background:#0c1421}.status{font-size:11px;padding:4px 8px;border-radius:20px;background:#25344a;color:#bcd5f3}.footer{text-align:center;color:#72839b;font-size:12px;padding:30px 0}.adminlink{font-size:12px;color:#8ba1bf;text-decoration:underline;cursor:pointer}.qrbox{border:1px dashed #456080;border-radius:14px;padding:18px;text-align:center;color:#aabbd1}.qrbox b{color:white}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:25px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">DIKZZ<span>STR</span></div><div class="tag">● STORE ONLINE</div></header>
+<section class="hero"><div class="eyebrow">DIGITAL ROBUX STORE</div><h1>TOP UP ROBUX<br><span style="color:#70baff">MUDAH & PRAKTIS.</span></h1><p>Pilih jumlah Robux, isi username Roblox, lalu lanjutkan pemesanan langsung melalui WhatsApp admin.</p><div class="price-pill">Rp170 / Robux</div></section>
+<h2 class="section-title">Pilih Paket Robux</h2><div class="grid" id="catalog"></div>
+<section class="panel" id="checkout"><h2 style="margin:0 0 6px">Buat Pesanan</h2><small>Isi data pesanan. Kami tidak pernah meminta password akun Roblox.</small>
+<label>Jumlah Robux</label><select id="amount"><option value="10">10 Robux</option><option value="50">50 Robux</option><option value="100" selected>100 Robux</option><option value="200">200 Robux</option><option value="500">500 Robux</option><option value="1000">1.000 Robux</option><option value="custom">Jumlah lain</option></select>
+<div id="customWrap" class="hidden"><label>Jumlah Robux (minimal 10)</label><input id="customAmount" type="number" min="10" step="1" placeholder="Contoh: 250"></div>
+<label>Username Roblox</label><input id="username" maxlength="30" placeholder="Masukkan username Roblox">
+<label>Catatan (opsional)</label><textarea id="notes" rows="2" placeholder="Catatan tambahan"></textarea>
+<div class="panel" style="margin-top:14px;background:#0b1421"><small>Estimasi total</small><div class="total" id="total">Rp17.000</div><small>Harga Rp170 × jumlah Robux</small></div>
+<button style="width:100%;margin-top:14px" id="orderBtn">LANJUTKAN KE WHATSAPP</button>
+<div class="notice">Pembayaran dan pengiriman diproses setelah admin memeriksa pesanan. Jangan mengirim password atau kode OTP Roblox.</div>
+</section>
+<section class="panel"><h2 style="margin:0 0 10px">Pembayaran QRIS</h2><div class="qrbox"><b>QRIS DIKZZSTR</b><p>QRIS akan diberikan oleh admin melalui WhatsApp setelah pesanan diperiksa.</p><small>Pastikan nama merchant dan nominal sesuai sebelum membayar.</small></div></section>
+<section class="panel"><h2 style="margin:0 0 8px">Bantuan</h2><p class="muted">Ada pertanyaan tentang pesanan? Hubungi admin DIKZZSTR melalui WhatsApp.</p><button class="secondary" onclick="window.open('https://wa.me/6282296786267','_blank')">CHAT ADMIN</button></section>
+<div class="footer">DIKZZSTR STORE © 2026 · Robux Store<br><span class="adminlink" id="adminOpen">Admin panel (perangkat ini)</span></div>
+
+<section class="panel hidden" id="admin"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Dashboard Admin</h2><button class="ghost" id="closeAdmin">Tutup</button></div>
+<div id="login"><p class="muted">Masuk ke dashboard lokal perangkat ini.</p><label>PIN demo</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button style="margin-top:10px" id="loginBtn">MASUK</button><p class="notice">Demo: PIN awal 246810. Dashboard ini belum memakai autentikasi server; jangan gunakan untuk menyimpan data pelanggan sungguhan di website publik.</p></div>
+<div id="adminBody" class="hidden"><div class="tabs"><button class="secondary" id="tabOrders">Pesanan</button><button class="secondary" id="tabProducts">Produk</button></div><div id="adminContent"></div><button class="ghost" id="clearOrders" style="margin-top:14px">Hapus riwayat lokal</button></div></section>
+</main>
+<script>
+const WA='6282296786267', RATE=170;
+const packages=[10,50,100,200,500,1000];
+const money=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const $=id=>document.getElementById(id);
+let orders=JSON.parse(localStorage.getItem('dikzz_orders')||'[]');
+function renderCatalog(){ $('catalog').innerHTML=packages.map(n=>`<article class="product"><div class="coin">✦ PAKET ROBUX</div><div class="qty">${n.toLocaleString('id-ID')} Robux</div><div class="cost">${money(n*RATE)}</div><button onclick="choose(${n})">PILIH PAKET</button></article>`).join('');}
+function choose(n){$('amount').value=packages.includes(n)?String(n):'custom';if(!packages.includes(n)){$('customWrap').classList.remove('hidden');$('customAmount').value=n;}calc();$('checkout').scrollIntoView({behavior:'smooth'});}
+function getAmount(){return $('amount').value==='custom'?Number($('customAmount').value):Number($('amount').value);}
+function calc(){let n=getAmount();$('total').textContent=money(n>0?n*RATE:0);}
+$('amount').addEventListener('change',()=>{$('customWrap').classList.toggle('hidden',$('amount').value!=='custom');calc()});
+$('customAmount').addEventListener('input',calc);
+$('orderBtn').onclick=()=>{let n=getAmount(),u=$('username').value.trim(),note=$('notes').value.trim();if(!Number.isInteger(n)||n<10){alert('Minimal pemesanan 10 Robux.');return}if(!u){alert('Isi username Roblox terlebih dahulu.');return}let id='DKZ'+Date.now().toString().slice(-8),total=n*RATE;let order={id,username:u,amount:n,total,status:'Menunggu admin',date:new Date().toLocaleString('id-ID'),notes:note};orders.unshift(order);localStorage.setItem('dikzz_orders',JSON.stringify(orders));let msg=`Halo Admin DIKZZSTR, saya ingin memesan Robux.%0A%0AID Pesanan: ${id}%0AUsername Roblox: ${encodeURIComponent(u)}%0AJumlah: ${n} Robux%0ATotal: ${encodeURIComponent(money(total))}%0ACatatan: ${encodeURIComponent(note||'-')}%0A%0AMohon instruksi pembayaran QRIS.`;
+window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');};
+$('adminOpen').onclick=()=>{$('admin').classList.remove('hidden');$('admin').scrollIntoView({behavior:'smooth'})};
+$('closeAdmin').onclick=()=>$('admin').classList.add('hidden');
+$('loginBtn').onclick=()=>{if($('pin').value==='246810'){$('login').classList.add('hidden');$('adminBody').classList.remove('hidden');showOrders()}else alert('PIN salah')};
+function showOrders(){$('adminContent').innerHTML='<h3>Riwayat pesanan di perangkat ini</h3>'+(orders.length?orders.map(o=>`<div class="order"><b>${o.id}</b> <span class="status">${o.status}</span><p>${o.username} · ${o.amount} Robux</p><b>${money(o.total)}</b><p><small>${o.date}</small></p><button class="secondary" onclick="setStatus('${o.id}','Diproses')">Diproses</button> <button onclick="setStatus('${o.id}','Selesai')">Selesai</button></div>`).join(''):'<p class="muted">Belum ada pesanan pada perangkat ini.</p>');}
+function setStatus(id,s){orders=orders.map(o=>o.id===id?{...o,status:s}:o);localStorage.setItem('dikzz_orders',JSON.stringify(orders));showOrders()}
+$('tabOrders').onclick=showOrders;
+$('tabProducts').onclick=()=>{$('adminContent').innerHTML='<h3>Pengaturan harga</h3><p>Harga katalog saat ini: <b>Rp170 / Robux</b></p><p class="muted">Untuk mengubah harga versi demo, ubah nilai RATE pada file index.html. Pengaturan harga online permanen memerlukan backend.</p>'};
+$('clearOrders').onclick=()=>{if(confirm('Hapus seluruh riwayat lokal?')){orders=[];localStorage.removeItem('dikzz_orders');showOrders()}};
+renderCatalog();calc();
+</script></body></html>
